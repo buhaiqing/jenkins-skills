@@ -1,0 +1,4 @@
+requests>=2.32.4
+pydantic>=2.0
+python-dotenv
+cachetools>=5.5.0
