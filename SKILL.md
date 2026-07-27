@@ -17,19 +17,35 @@ Environment variables can be set via `export` or declared in a `.env` file in th
 # Required environment variables
 export JENKINS_URL="http://jenkins-server:8080"
 export JENKINS_USER="your-username"
-export JENKINS_API_TOKEN="your-api-token"
+
+# Authentication — choose one of the following two methods:
+#
+# Method 1: API Token (recommended)
+#   Generate a token at: Jenkins → User → Configure → API Token
+#   export JENKINS_API_TOKEN="your-api-token"
+#
+# Method 2: Real password (also works via HTTP Basic Auth)
+#   export JENKINS_API_TOKEN="your-password"
 
 # Optional configuration
 export JENKINS_MAX_RETRIES=3
 export JENKINS_CACHE_STATIC_TTL=3600
 ```
 
+> **Note on `JENKINS_API_TOKEN`**: This variable holds the credential's secret value regardless of whether you use a Jenkins API token or your actual password. Jenkins authenticates both identically via HTTP Basic Auth. API tokens are recommended because they are scoped to a user and can be revoked without changing the password.
+
 `.env` example:
 
 ```dotenv
 JENKINS_URL=http://jenkins-server:8080
 JENKINS_USER=your-username
+
+# Authentication — uncomment one of the following:
+# Method 1: API Token (recommended)
 JENKINS_API_TOKEN=your-api-token
+
+# Method 2: Real password
+# JENKINS_API_TOKEN=your-password
 ```
 
 ### Installation
